@@ -1,0 +1,28 @@
+# Build artifacts & local vendored offline cache (populate with `make vendor`)
+/target/
+/vendor/
+/.cargo/config.toml
+Cargo.lock.bak
+
+# Local runtime databases, sockets, and session state
+*.db
+*.db-wal
+*.db-shm
+*.sock
+.debrief-kernel/
+
+# Mutation testing & fuzzing outputs
+mutants.out/
+mutants.out.old/
+fuzz/artifacts/
+fuzz/corpus/
+
+# Internal review scratch notes & local OS/editor files
+docs/reviews/
+.DS_Store
+.env
+.env.*
+*.swp
+*.swo
+.vscode/
+.idea/
