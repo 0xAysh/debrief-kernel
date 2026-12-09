@@ -1,0 +1,28 @@
+# Seam enforcement (ENG-02): core timestamps, randomness, filesystem reads,
+# process spawns, network sockets, env vars, and sleeps must flow through the
+# injected Clock, WorkspaceFs, and Entropy adapters.
+# Only crates/dk-core/src/os_adapters.rs (and outer CLI/MCP/test crates where
+# explicitly allowed) may call OS primitives.
+
+disallowed-methods = [
+    { path = "std::time::SystemTime::now", reason = "Use the injected Clock seam (ENG-02)" },
+    { path = "std::time::Instant::now", reason = "Use the injected Clock seam (ENG-02)" },
+    { path = "std::fs::read", reason = "Use the injected WorkspaceFs seam (ENG-02)" },
+    { path = "std::fs::read_to_string", reason = "Use the injected WorkspaceFs seam (ENG-02)" },
+    { path = "std::fs::metadata", reason = "Use the injected WorkspaceFs seam (ENG-02)" },
+    { path = "std::fs::File::open", reason = "Use the injected WorkspaceFs seam (ENG-02)" },
+    { path = "std::fs::OpenOptions::open", reason = "Use the injected WorkspaceFs seam (ENG-02)" },
+    { path = "std::process::Command::new", reason = "dk-core must not spawn subprocesses (INV-05, ENG-02)" },
+    { path = "std::net::TcpStream::connect", reason = "dk-core must perform zero network I/O (INV-05, ENG-02)" },
+    { path = "std::net::UdpSocket::bind", reason = "dk-core must perform zero network I/O (INV-05, ENG-02)" },
+    { path = "std::env::var", reason = "Configuration arrives via KernelConfig / RequestContext (ENG-02)" },
+    { path = "std::env::var_os", reason = "Configuration arrives via KernelConfig / RequestContext (ENG-02)" },
+    { path = "std::thread::sleep", reason = "Do not sleep inside core; use Clock seam (ENG-02)" },
+    { path = "ulid::Ulid::new", reason = "Build ULIDs from Clock + Entropy seams (ENG-02)", allow-invalid = true },
+    { path = "ulid::Generator::generate", reason = "Build ULIDs from Clock + Entropy seams (ENG-02)", allow-invalid = true },
+    { path = "uuid::Uuid::new_v4", reason = "Use the injected Entropy seam (ENG-02)", allow-invalid = true },
+    { path = "rand::thread_rng", reason = "Use the injected Entropy seam (ENG-02)", allow-invalid = true },
+    { path = "rand::rng", reason = "Use the injected Entropy seam (ENG-02)", allow-invalid = true },
+    { path = "getrandom::getrandom", reason = "Use the injected Entropy seam (CON-05, ENG-02)", allow-invalid = true },
+    { path = "getrandom::fill", reason = "Use the injected Entropy seam (CON-05, ENG-02)" },
+]

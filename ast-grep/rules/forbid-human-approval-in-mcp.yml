@@ -1,0 +1,8 @@
+id: forbid-human-approval-in-mcp
+language: rust
+severity: error
+message: "dk-mcp MUST NEVER construct HumanApproval (MCP-02)."
+files:
+  - crates/dk-mcp/**/*.rs
+rule:
+  pattern: HumanApproval::from_explicit_human($$$)

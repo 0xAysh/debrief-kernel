@@ -1,0 +1,8 @@
+# Optional offline build configuration.
+# Run `make vendor` to populate `vendor/` and install this file as `.cargo/config.toml`.
+
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
