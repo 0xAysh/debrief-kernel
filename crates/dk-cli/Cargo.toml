@@ -1,0 +1,28 @@
+[package]
+name = "dk-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "dk_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mem"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+clap.workspace = true
+dk-core.workspace = true
+dk-mcp.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+dk-testkit.workspace = true
+tempfile.workspace = true
